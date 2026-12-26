@@ -1,0 +1,276 @@
+/* =========================================================
+   1. CONFIGURAÇÃO GLOBAL E MODO IDOSO (A+)
+   Usamos 'rem' em vez de 'px' para as fontes. Assim, quando o
+   JavaScript adicionar a classe .modo-idoso no body, o tamanho
+   de todos os textos aumenta proporcionalmente (+28%).
+   ========================================================= */
+:root {
+  --cor-fundo: #f4f6f8;
+  --cor-texto: #1e293b;
+  --cor-branco: #ffffff;
+  --cor-azul-principal: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-bottom: 80px; /* Espaço para o menu inferior fixo */
+}
+
+/* Quando o usuário clica em A+, essa classe é ativada */
+body.modo-idoso {
+  font-size: 20.5px; /* ~28% maior */
+}
+
+/* =========================================================
+   2. CABEÇALHO FIXO E BOTÃO DE ACESSIBILIDADE
+   ========================================================= */
+.topo {
+  background-color: var(--cor-azul-principal);
+  color: var(--cor-branco);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topo h1 {
+  font-size: 1.25em;
+}
+
+.btn-acessibilidade {
+  background-color: #ffffff;
+  color: var(--cor-azul-principal);
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+/* =========================================================
+   3. LAYOUT, TELAS E FAROL DE RISCO (4 NÍVEIS)
+   ========================================================= */
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Esconde todas as telas e mostra só a que tiver a classe .ativa */
+.tela {
+  display: none;
+}
+
+.tela.ativa {
+  display: block;
+}
+
+.cartao-status {
+  padding: 1.25rem;
+  border-radius: 12px;
+  color: var(--cor-branco);
+  margin: 1rem 0;
+  transition: background-color 0.3s ease;
+}
+
+.status-titulo {
+  font-size: 1.6em;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+/* Cores do Farol */
+.normal    { background-color: #15803d; } /* Verde */
+.atencao   { background-color: #ca8a04; } /* Amarelo escuro (melhor contraste) */
+.alerta    { background-color: #c2410c; } /* Laranja */
+.inundacao { background-color: #b91c1c; } /* Vermelho */
+
+.subtitulo {
+  font-size: 0.9em;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.botoes-farol {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-nivel {
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 0.95em;
+  cursor: pointer;
+}
+
+.verde    { background-color: #15803d; }
+.amarelo  { background-color: #ca8a04; }
+.laranja  { background-color: #c2410c; }
+.vermelho { background-color: #b91c1c; }
+
+/* Botões de emergência (199 / 193) e WhatsApp */
+.botoes-emergencia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.btn-ligar,
+.btn-whatsapp,
+.btn-salvar {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  padding: 0.9rem;
+  font-size: 1em;
+  font-weight: bold;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.defesa    { background-color: #1e3a8a; }
+.bombeiros { background-color: #991b1b; }
+.btn-whatsapp {
+  background-color: #16a34a;
+  margin-top: 0.5rem;
+}
+.btn-salvar {
+  background-color: var(--cor-azul-principal);
+  margin-top: 1rem;
+}
+
+/* =========================================================
+   4. CARDS (ABRIGOS, PETS, CADASTRO) E MENU INFERIOR
+   ========================================================= */
+.lista-cards {
+  list-style: none;
+  margin: 1rem 0;
+}
+
+.lista-cards li,
+.cartao-pet,
+.cartao-sms {
+  background-color: var(--cor-branco);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.cartao-sms {
+  margin-top: 1.25rem;
+  border-left: 4px solid #1e3a8a;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+select {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 1em;
+}
+
+.msg-sucesso {
+  color: #15803d;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+/* Barra de navegação fixa no rodapé */
+.menu-inferior {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--cor-branco);
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.6rem 0;
+}
+
+.menu-inferior button {
+  background: none;
+  border: none;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--cor-azul-principal);
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+}
+
+/* =========================================================
+   5. ACESSIBILIDADE PARA DALTONISMO E SITUAÇÕES DE PÂNICO
+   Cada nível ganha uma borda distinta além da cor e do ícone.
+   ========================================================= */
+.cartao-status.normal {
+  border-left: 8px solid #86efac;
+}
+
+.cartao-status.atencao {
+  border-left: 8px dashed #fef08a;
+}
+
+.cartao-status.alerta {
+  border: 3px solid #fed7aa;
+  border-left: 10px solid #ffffff;
+}
+
+.cartao-status.inundacao {
+  border: 4px solid #ffffff;
+  outline: 4px solid #b91c1c;
+}
+
+/* =========================================================
+   6. MODO DALTÔNICO (PALETA SEGURA: AZUL / LARANJA / ALTO CONTRASTE)
+   ========================================================= */
+body.modo-daltonico .normal,
+body.modo-daltonico .verde {
+  background-color: #0369a1; /* Azul forte (substitui o verde) */
+}
+
+body.modo-daltonico .atencao,
+body.modo-daltonico .amarelo {
+  background-color: #a16207; /* Amarelo-âmbar escuro */
+}
+
+body.modo-daltonico .alerta,
+body.modo-daltonico .laranja {
+  background-color: #ea580c; /* Laranja vivo */
+}
+
+body.modo-daltonico .inundacao,
+body.modo-daltonico .vermelho {
+  background-color: #111827; /* Preto/cinza bem escuro de alto contraste */
+  outline: 4px solid #f97316;
+}

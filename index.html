@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerta Rio das Velhas – Raposos/MG</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
+<body>
+
+  <!-- Cabeçalho fixo com o botão A+ (Modo Idoso) -->
+  <header class="topo">
+    <h1>Alerta Rio das Velhas</h1>
+    <button id="btn-fonte" class="btn-acessibilidade" onclick="alternarModoIdoso()">
+      A+
+    </button>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container">
+
+    <!-- TELA 1: PAINEL -->
+    <section id="tela-painel" class="tela ativa">
+      <h2>Painel de Risco</h2>
+      <div id="cartao-status" class="cartao-status normal">
+        <p id="status-titulo" class="status-titulo">✅ NORMAL</p>
+        <p id="status-mensagem">Rio das Velhas dentro da normalidade. Monitoramento preventivo ativo em Raposos e nas cidades vizinhas mais altas (Rio Acima, Itabirito e Nova Lima).</p>
+      </div>
+
+      <p class="subtitulo">Testar nível do farol:</p>
+     <div class="botoes-farol">
+        <button class="btn-nivel verde" onclick="mudarNivel('normal')">✅ Normal</button>
+        <button class="btn-nivel amarelo" onclick="mudarNivel('atencao')">⚠️ Atenção</button>
+        <button class="btn-nivel laranja" onclick="mudarNivel('alerta')">🔶 Alerta</button>
+        <button class="btn-nivel vermelho" onclick="mudarNivel('inundacao')">🚨 Inundação</button>
+      </div>
+
+      <h3>Emergência (Ligação Gratuita)</h3>
+      <div class="botoes-emergencia">
+        <a href="tel:199" class="btn-ligar defesa">📞 199 – Defesa Civil</a>
+        <a href="tel:193" class="btn-ligar bombeiros">🚒 193 – Bombeiros</a>
+      </div>
+
+      <button class="btn-whatsapp" onclick="compartilharWhatsApp()">
+        📲 Compartilhar alerta no WhatsApp
+      </button>
+    </section>
+
+    <!-- TELA 2: ABRIGOS -->
+    <section id="tela-abrigos" class="tela">
+      <h2>5 Abrigos Oficiais</h2>
+      <ul class="lista-cards">
+        <li><strong>Abrigo 1 – Escola Municipal</strong><br><small>Aguardando confirmação de endereço</small></li>
+        <li><strong>Abrigo 2 – Escola Municipal</strong><br><small>Aguardando confirmação de endereço</small></li>
+        <li><strong>Abrigo 3 – Escola Municipal</strong><br><small>Aguardando confirmação de endereço</small></li>
+        <li><strong>Abrigo 4 – Escola Estadual</strong><br><small>Aguardando confirmação de endereço</small></li>
+        <li><strong>Abrigo 5 – Escola Estadual</strong><br><small>Aguardando confirmação de endereço</small></li>
+      </ul>
+      <h3>Pontos de gargalo a evitar</h3>
+      <p>Várzea do Sítio, Entrada do São Judas Tadeu e Morro das Bicas (3 pontes).</p>
+    </section>
+
+    <!-- TELA 3: PETS -->
+    <section id="tela-pets" class="tela">
+      <h2>Guia Pet Seguro</h2>
+      <div class="cartao-pet">
+        <h3>🐶 Cães</h3>
+        <p id="dica-cao">Coleira com placa de identificação e guia sempre em local de fácil acesso.</p>
+      </div>
+      <div class="cartao-pet">
+        <h3>🐱 Gatos</h3>
+        <p id="dica-gato">Caixa de transporte montada e acessível dentro de casa.</p>
+      </div>
+    </section>
+
+    <!-- TELA 4: CADASTRO LOCAL (LGPD) -->
+    <section id="tela-cadastro" class="tela">
+      <h2>Minhas Preferências (LGPD)</h2>
+      <p>Nenhum dado sai do seu celular. Tudo fica salvo apenas neste navegador.</p>
+      
+      <label for="select-bairro">Seu bairro / área de atenção:</label>
+      <select id="select-bairro">
+        <option value="">Selecione...</option>
+        <option value="Ponte de Ferro">Ponte de Ferro</option>
+        <option value="Vila Bela">Vila Bela</option>
+        <option value="Matadouro">Matadouro</option>
+        <option value="Centro">Parte do Centro</option>
+        <option value="Outro">Outro bairro</option>
+      </select>
+
+      <label>
+        <input type="checkbox" id="check-pet"> Tenho cão ou gato em casa
+      </label>
+      <label>
+        <input type="checkbox" id="check-daltonico"> Ativar Modo Daltônico (paleta azul/laranja de alto contraste)
+      </label>
+
+      <button class="btn-salvar" onclick="salvarPreferencias()">Salvar no celular</button>
+      <p id="msg-salvo" class="msg-sucesso"></p>
+
+      <div class="cartao-sms">
+        <strong>Alerta oficial por SMS (grátis):</strong><br>
+        Envie o número do seu CEP por SMS para <strong>40199</strong>.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra de navegação inferior -->
+  <nav class="menu-inferior">
+    <button onclick="abrirTela('tela-painel')">Painel</button>
+    <button onclick="abrirTela('tela-abrigos')">Abrigos</button>
+    <button onclick="abrirTela('tela-pets')">Pets</button>
+    <button onclick="abrirTela('tela-cadastro')">Cadastro</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

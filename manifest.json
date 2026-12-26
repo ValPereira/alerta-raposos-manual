@@ -1,0 +1,20 @@
+{
+  "id": "./index.html",
+  "name": "Alerta Rio das Velhas – Raposos/MG",
+  "short_name": "Alerta Raposos",
+  "description": "Aplicativo comunitário gratuito de alerta de cheias para Raposos/MG, com Modo Idoso, abrigos offline e Guia Pet Seguro.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0f172a",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
